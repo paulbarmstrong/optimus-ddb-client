@@ -9,7 +9,7 @@ provided to OptimusDdbClient when doing query and scan operations.
 
 | Name | Type |
 | :------ | :------ |
-| `I` | extends `NonStripZodObject` \| `z.ZodUnion`\<[`NonStripZodObject`, ...NonStripZodObject[]]\> |
+| `I` | extends `NonStripZodObject` \| `z.ZodUnion`\<readonly [`NonStripZodObject`, ...NonStripZodObject[]]\> |
 | `P` | extends keyof `MergeUnion`\<`z.infer`\<`I`\>\> |
 | `S` | extends keyof `MergeUnion`\<`z.infer`\<`I`\>\> = `never` |
 
@@ -36,9 +36,9 @@ provided to OptimusDdbClient when doing query and scan operations.
 
 | Name | Type |
 | :------ | :------ |
-| `I` | extends `NonStripZodObject` \| `ZodUnion`\<[`NonStripZodObject`, ...NonStripZodObject[]]\> |
-| `P` | extends `string` \| `number` \| `symbol` |
-| `S` | extends `string` \| `number` \| `symbol` = `never` |
+| `I` | extends `NonStripZodObject` \| `ZodUnion`\<readonly [`NonStripZodObject`, `NonStripZodObject`]\> |
+| `P` | extends `string` |
+| `S` | extends `string` = `never` |
 
 #### Parameters
 

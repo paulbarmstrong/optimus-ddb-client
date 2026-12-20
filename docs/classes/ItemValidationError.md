@@ -40,7 +40,7 @@ Error for when OptimusDdbClient encounters an item that does not match its Table
 
 | Name | Type |
 | :------ | :------ |
-| `zodError` | `ZodError`\<`any`\> |
+| `zodError` | `ZodError`\<`unknown`\> |
 
 #### Returns
 
@@ -66,13 +66,13 @@ Error.cause
 
 #### Defined in
 
-node_modules/typescript/lib/lib.es2022.error.d.ts:24
+node_modules/typescript/lib/lib.es2022.error.d.ts:26
 
 ___
 
 ### issues
 
-• **issues**: `ZodIssue`[]
+• **issues**: `$ZodIssue`[]
 
 #### Defined in
 
@@ -90,7 +90,7 @@ Error.message
 
 #### Defined in
 
-node_modules/typescript/lib/lib.es5.d.ts:1076
+node_modules/typescript/lib/lib.es5.d.ts:1077
 
 ___
 
@@ -118,7 +118,7 @@ Error.stack
 
 #### Defined in
 
-node_modules/typescript/lib/lib.es5.d.ts:1077
+node_modules/typescript/lib/lib.es5.d.ts:1078
 
 ___
 

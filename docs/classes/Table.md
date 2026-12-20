@@ -38,7 +38,7 @@ Please see [zod](https://www.npmjs.com/package/zod) for more details about creat
 
 | Name | Type |
 | :------ | :------ |
-| `I` | extends `NonStripZodObject` \| `z.ZodUnion`\<[`NonStripZodObject`, ...NonStripZodObject[]]\> |
+| `I` | extends `NonStripZodObject` \| `z.ZodUnion`\<readonly [`NonStripZodObject`, ...NonStripZodObject[]]\> |
 | `P` | extends keyof `z.infer`\<`I`\> |
 | `S` | extends keyof `z.infer`\<`I`\> = `never` |
 
@@ -76,7 +76,7 @@ Please see [zod](https://www.npmjs.com/package/zod) for more details about creat
 
 | Name | Type |
 | :------ | :------ |
-| `I` | extends `NonStripZodObject` \| `ZodUnion`\<[`NonStripZodObject`, ...NonStripZodObject[]]\> |
+| `I` | extends `NonStripZodObject` \| `ZodUnion`\<readonly [`NonStripZodObject`, `NonStripZodObject`]\> |
 | `P` | extends `string` \| `number` \| `symbol` |
 | `S` | extends `string` \| `number` \| `symbol` = `never` |
 
@@ -214,7 +214,7 @@ Add a relationship to the Table. Table relationships are enforced upon OptimusDd
 | Name | Type |
 | :------ | :------ |
 | `RT` | extends [`TableRelationshipType`](../enums/TableRelationshipType.md) |
-| `I1` | extends `NonStripZodObject` \| `ZodUnion`\<[`NonStripZodObject`, ...NonStripZodObject[]]\> |
+| `I1` | extends `NonStripZodObject` \| `ZodUnion`\<readonly [`NonStripZodObject`, `NonStripZodObject`]\> |
 | `P1` | extends `string` \| `number` \| `symbol` |
 | `S1` | extends `string` \| `number` \| `symbol` |
 
@@ -223,10 +223,10 @@ Add a relationship to the Table. Table relationships are enforced upon OptimusDd
 | Name | Type | Description |
 | :------ | :------ | :------ |
 | `params` | `Object` | - |
-| `params.itemExemption?` | (`item`: `TypeOf`\<`I`\>) => `boolean` | Predicate for when an item should be exempted from the relationship. |
-| `params.itemForeignKeys` | (`item`: `TypeOf`\<`I`\>) => `TableRelationshipForeignKeyPlurality`\<`RT`, \{ [T1 in string \| number \| symbol]: TypeOf\<I1\>[P1] } & \{ [T1 in string \| number \| symbol]: TypeOf\<I1\>[S1] }\> | Function for producing the current foreign keys of a given item. |
-| `params.peerItemExemption?` | (`item`: `TypeOf`\<`I1`\>) => `boolean` | Predicate for when an item from the peer Table should be exempted from the relationship. |
-| `params.peerItemForeignKeys` | (`item`: `TypeOf`\<`I1`\>) => `TableRelationshipForeignKeyPlurality`\<`FlipTableRelationshipType`\<`RT`\>, \{ [T in string \| number \| symbol]: TypeOf\<I\>[P] } & \{ [T in string \| number \| symbol]: TypeOf\<I\>[S] }\> | Function for producing the current foreign keys of a given peer item. |
+| `params.itemExemption?` | (`item`: `output`\<`I`\>) => `boolean` | Predicate for when an item should be exempted from the relationship. |
+| `params.itemForeignKeys` | (`item`: `output`\<`I`\>) => `TableRelationshipForeignKeyPlurality`\<`RT`, \{ [T1 in string \| number \| symbol]: output\<I1\>[P1] } & \{ [T1 in string \| number \| symbol]: output\<I1\>[S1] }\> | Function for producing the current foreign keys of a given item. |
+| `params.peerItemExemption?` | (`item`: `output`\<`I1`\>) => `boolean` | Predicate for when an item from the peer Table should be exempted from the relationship. |
+| `params.peerItemForeignKeys` | (`item`: `output`\<`I1`\>) => `TableRelationshipForeignKeyPlurality`\<`FlipTableRelationshipType`\<`RT`\>, \{ [T in string \| number \| symbol]: output\<I\>[P] } & \{ [T in string \| number \| symbol]: output\<I\>[S] }\> | Function for producing the current foreign keys of a given peer item. |
 | `params.peerTable` | [`Table`](Table.md)\<`I1`, `P1`, `S1`\> | The other Table in the relationship. |
 | `params.type` | `RT` | The nature of the table relationship. |
 

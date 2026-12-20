@@ -98,10 +98,10 @@ created in DynamoDB once it is included in the `items` of a call to `commitItems
 
 | Name | Type |
 | :------ | :------ |
-| `I` | extends `NonStripZodObject` \| `ZodUnion`\<[`NonStripZodObject`, ...NonStripZodObject[]]\> |
+| `I` | extends `NonStripZodObject` \| `ZodUnion`\<readonly [`NonStripZodObject`, `NonStripZodObject`]\> |
 | `P` | extends `string` \| `number` \| `symbol` |
 | `S` | extends `string` \| `number` \| `symbol` |
-| `T` | extends `Object` |
+| `T` | extends `Record`\<`string`, `unknown`\> |
 
 #### Parameters
 
@@ -129,7 +129,7 @@ ___
 
 ### getItem
 
-▸ **getItem**\<`I`, `P`, `S`, `E`\>(`params`): `Promise`\<`E` extends `Error` ? `TypeOf`\<`I`\> : `undefined` \| `TypeOf`\<`I`\>\>
+▸ **getItem**\<`I`, `P`, `S`, `E`\>(`params`): `Promise`\<`E` extends `Error` ? `output`\<`I`\> : `undefined` \| `output`\<`I`\>\>
 
 Gets an item from the given Table with the given key. It calls [the GetItem DynamoDB API](
 https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html).
@@ -138,7 +138,7 @@ https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html)
 
 | Name | Type |
 | :------ | :------ |
-| `I` | extends `NonStripZodObject` \| `ZodUnion`\<[`NonStripZodObject`, ...NonStripZodObject[]]\> |
+| `I` | extends `NonStripZodObject` \| `ZodUnion`\<readonly [`NonStripZodObject`, `NonStripZodObject`]\> |
 | `P` | extends `string` \| `number` \| `symbol` |
 | `S` | extends `string` \| `number` \| `symbol` |
 | `E` | extends `undefined` \| `Error` = `Error` |
@@ -149,12 +149,12 @@ https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html)
 | :------ | :------ | :------ |
 | `params` | `Object` | - |
 | `params.itemNotFoundErrorOverride?` | (`e`: [`ItemNotFoundError`](ItemNotFoundError.md)) => `E` | Optional parameter to override `ItemNotFoundError`. If it returns `Error` then `getItem` will throw that error instead of `ItemNotFoundError`. If it returns `undefined` then `getItem` will return `undefined` instead of throwing `ItemNotFoundError`. |
-| `params.key` | \{ [T in string \| number \| symbol]: TypeOf\<I\>[P] } & \{ [T in string \| number \| symbol]: TypeOf\<I\>[S] } | Key to look up. |
+| `params.key` | \{ [T in string \| number \| symbol]: output\<I\>[P] } & \{ [T in string \| number \| symbol]: output\<I\>[S] } | Key to look up. |
 | `params.table` | [`Table`](Table.md)\<`I`, `P`, `S`\> | Table to look in. |
 
 #### Returns
 
-`Promise`\<`E` extends `Error` ? `TypeOf`\<`I`\> : `undefined` \| `TypeOf`\<`I`\>\>
+`Promise`\<`E` extends `Error` ? `output`\<`I`\> : `undefined` \| `output`\<`I`\>\>
 
 The item with the given key (or `undefined` if the item is not found and 
 `itemNotFoundErrorOverride` is set to a function that returns `undefined`).
@@ -200,7 +200,7 @@ ___
 
 ### getItems
 
-▸ **getItems**\<`I`, `P`, `S`\>(`params`): `Promise`\<`TypeOf`\<`I`\>[]\>
+▸ **getItems**\<`I`, `P`, `S`\>(`params`): `Promise`\<`output`\<`I`\>[]\>
 
 Gets items from the given Table with the given keys. It calls [the BatchGetItem DynamoDB API](
 https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html) as many times as
@@ -210,7 +210,7 @@ necessary to get all the requested items.
 
 | Name | Type |
 | :------ | :------ |
-| `I` | extends `NonStripZodObject` \| `ZodUnion`\<[`NonStripZodObject`, ...NonStripZodObject[]]\> |
+| `I` | extends `NonStripZodObject` \| `ZodUnion`\<readonly [`NonStripZodObject`, `NonStripZodObject`]\> |
 | `P` | extends `string` \| `number` \| `symbol` |
 | `S` | extends `string` \| `number` \| `symbol` |
 
@@ -220,12 +220,12 @@ necessary to get all the requested items.
 | :------ | :------ | :------ |
 | `params` | `Object` | - |
 | `params.itemNotFoundErrorOverride?` | (`e`: [`ItemNotFoundError`](ItemNotFoundError.md)) => `undefined` \| `Error` | Optional parameter to override `ItemNotFoundError`. If it returns `Error` then `getItems` will throw that error instead of `ItemNotFoundError`. If it returns `undefined` then `getItems` will omit the item from its response instead of throwing `ItemNotFoundError`. |
-| `params.keys` | \{ [T in string \| number \| symbol]: TypeOf\<I\>[P] } & \{ [T in string \| number \| symbol]: TypeOf\<I\>[S] }[] | Keys to look up. |
+| `params.keys` | \{ [T in string \| number \| symbol]: output\<I\>[P] } & \{ [T in string \| number \| symbol]: output\<I\>[S] }[] | Keys to look up. |
 | `params.table` | [`Table`](Table.md)\<`I`, `P`, `S`\> | Table to look in. |
 
 #### Returns
 
-`Promise`\<`TypeOf`\<`I`\>[]\>
+`Promise`\<`output`\<`I`\>[]\>
 
 All of the items with the given keys (or just the items that were found if 
 `itemNotFoundErrorOverride` is set to a function that returns `undefined`).
@@ -275,7 +275,7 @@ ___
 
 ### queryItems
 
-▸ **queryItems**\<`I`, `P`, `S`, `L`\>(`params`): `Promise`\<[`TypeOf`\<`I`\>[], `L` extends `number` ? `undefined` \| `string` : `undefined`]\>
+▸ **queryItems**\<`I`, `P`, `S`, `L`\>(`params`): `Promise`\<[`output`\<`I`\>[], `L` extends `number` ? `undefined` \| `string` : `undefined`]\>
 
 Querys items on the given Table or Gsi with the given conditions. It calls [the Query DynamoDB API](
 https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) as many times as necessary to hit the 
@@ -287,9 +287,9 @@ that don't project the attributes defined by the Table's itemSchema.
 
 | Name | Type |
 | :------ | :------ |
-| `I` | extends `NonStripZodObject` \| `ZodUnion`\<[`NonStripZodObject`, ...NonStripZodObject[]]\> |
-| `P` | extends `string` \| `number` \| `symbol` |
-| `S` | extends `string` \| `number` \| `symbol` |
+| `I` | extends `NonStripZodObject` \| `ZodUnion`\<readonly [`NonStripZodObject`, `NonStripZodObject`]\> |
+| `P` | extends `string` |
+| `S` | extends `string` |
 | `L` | extends `undefined` \| `number` = `undefined` |
 
 #### Parameters
@@ -297,18 +297,18 @@ that don't project the attributes defined by the Table's itemSchema.
 | Name | Type | Description |
 | :------ | :------ | :------ |
 | `params` | `Object` | - |
-| `params.filterCondition?` | [`FilterCondition`](../index.md#filtercondition)\<`Omit`\<`Omit`\<`MergeUnion`\<`TypeOf`\<`I`\>\>, `P`\>, `S`\>\> | Optional condition to filter items during the query. |
+| `params.filterCondition?` | [`FilterCondition`](../index.md#filtercondition)\<`Omit`\<`Omit`\<`MergeUnion`\<`output`\<`I`\>\>, `P`\>, `S`\>\> | Optional condition to filter items during the query. |
 | `params.index` | [`Table`](Table.md)\<`I`, `P`, `S`\> \| [`Gsi`](Gsi.md)\<`I`, `P`, `S`\> | The table or GSI to query. |
 | `params.invalidResumeKeyErrorOverride?` | (`e`: [`InvalidResumeKeyError`](InvalidResumeKeyError.md)) => `Error` | Optional parameter to override `InvalidResumeKeyError`. |
 | `params.limit?` | `L` | Optional limit on the number of items to find before returning. |
-| `params.partitionKeyCondition` | [`PartitionKeyCondition`](../index.md#partitionkeycondition)\<`P`, `TypeOf`\<`I`\>[`P`]\> | Condition to specify which partition the Query will take place in. |
+| `params.partitionKeyCondition` | [`PartitionKeyCondition`](../index.md#partitionkeycondition)\<`P`, `output`\<`I`\>[`P`]\> | Condition to specify which partition the Query will take place in. |
 | `params.resumeKey?` | `string` | Optional parameter to continue based on a `resumeKey` returned from an earlier `queryItems` call. |
 | `params.scanIndexForward?` | `boolean` | Optional parameter used to switch the order of the query. |
-| `params.sortKeyCondition?` | `AnyToNever`\<`MergeUnion`\<`TypeOf`\<`I`\>\>[`S`]\> extends `never` ? `never` : [`SortKeyCondition`](../index.md#sortkeycondition)\<`S`, `MergeUnion`\<`TypeOf`\<`I`\>\>[`S`]\> | Optional condition to specify how the partition will be queried. |
+| `params.sortKeyCondition?` | `AnyToNever`\<`MergeUnion`\<`output`\<`I`\>\>[`S`]\> extends `never` ? `never` : [`SortKeyCondition`](../index.md#sortkeycondition)\<`S`, `MergeUnion`\<`output`\<`I`\>\>[`S`]\> | Optional condition to specify how the partition will be queried. |
 
 #### Returns
 
-`Promise`\<[`TypeOf`\<`I`\>[], `L` extends `number` ? `undefined` \| `string` : `undefined`]\>
+`Promise`\<[`output`\<`I`\>[], `L` extends `number` ? `undefined` \| `string` : `undefined`]\>
 
 A tuple:
 * [0] All of the items that could be queried with the conditions up to the `limit` (if set).
@@ -338,7 +338,7 @@ ___
 
 ### scanItems
 
-▸ **scanItems**\<`I`, `P`, `S`, `L`\>(`params`): `Promise`\<[`TypeOf`\<`I`\>[], `L` extends `number` ? `undefined` \| `string` : `undefined`]\>
+▸ **scanItems**\<`I`, `P`, `S`, `L`\>(`params`): `Promise`\<[`output`\<`I`\>[], `L` extends `number` ? `undefined` \| `string` : `undefined`]\>
 
 Scans items on the given Table or Gsi with the given conditions. It calls [the Scan DynamoDB API](
 https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html) as many times as necessary to hit the 
@@ -350,9 +350,9 @@ that don't project the attributes defined by the Table's itemSchema.
 
 | Name | Type |
 | :------ | :------ |
-| `I` | extends `NonStripZodObject` \| `ZodUnion`\<[`NonStripZodObject`, ...NonStripZodObject[]]\> |
-| `P` | extends `string` \| `number` \| `symbol` |
-| `S` | extends `string` \| `number` \| `symbol` |
+| `I` | extends `NonStripZodObject` \| `ZodUnion`\<readonly [`NonStripZodObject`, `NonStripZodObject`]\> |
+| `P` | extends `string` |
+| `S` | extends `string` |
 | `L` | extends `undefined` \| `number` = `undefined` |
 
 #### Parameters
@@ -360,7 +360,7 @@ that don't project the attributes defined by the Table's itemSchema.
 | Name | Type | Description |
 | :------ | :------ | :------ |
 | `params` | `Object` | - |
-| `params.filterCondition?` | [`FilterCondition`](../index.md#filtercondition)\<`MergeUnion`\<`TypeOf`\<`I`\>\>\> | Optional condition to filter items during the scan. |
+| `params.filterCondition?` | [`FilterCondition`](../index.md#filtercondition)\<`MergeUnion`\<`output`\<`I`\>\>\> | Optional condition to filter items during the scan. |
 | `params.index` | [`Table`](Table.md)\<`I`, `P`, `S`\> \| [`Gsi`](Gsi.md)\<`I`, `P`, `S`\> | The table or GSI to scan. |
 | `params.invalidResumeKeyErrorOverride?` | (`e`: [`InvalidResumeKeyError`](InvalidResumeKeyError.md)) => `Error` | Optional parameter to override `InvalidResumeKeyError`. |
 | `params.limit?` | `L` | Optional limit on the number of items to find before returning. |
@@ -368,7 +368,7 @@ that don't project the attributes defined by the Table's itemSchema.
 
 #### Returns
 
-`Promise`\<[`TypeOf`\<`I`\>[], `L` extends `number` ? `undefined` \| `string` : `undefined`]\>
+`Promise`\<[`output`\<`I`\>[], `L` extends `number` ? `undefined` \| `string` : `undefined`]\>
 
 A tuple:
 * [0] All of the items that could be scanned with the conditions up to the `limit` (if set).

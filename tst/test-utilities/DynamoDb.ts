@@ -1,4 +1,5 @@
-import { CreateTableCommand, DeleteTableCommand, DescribeTableCommand, DynamoDBClient, ListTablesCommand, ScalarAttributeType
+import { CreateTableCommand, DeleteTableCommand, DescribeTableCommand, DynamoDBClient, ListTablesCommand, ScalarAttributeType,
+	waitUntilTableExists, waitUntilTableNotExists
 } from "@aws-sdk/client-dynamodb"
 import { Gsi, OptimusDdbClient, Table } from "../../src"
 import * as z from "zod"
@@ -10,6 +11,7 @@ export async function prepDdbTest(tables: Array<Table<any,any,any>>, gsis: Array
 	const existingTables: Array<string> = (await dynamoDb.send(new ListTablesCommand({}))).TableNames!
 	await Promise.all(existingTables.map(async tableName => {
 		await dynamoDb.send(new DeleteTableCommand({ TableName: tableName }))
+		await waitUntilTableNotExists({ client: dynamoDb, maxWaitTime: 30 }, { TableName: tableName })
 	}))
 	await Promise.all(tables.map(async table => {
 		const tableGsis = gsis.filter(gsi => gsi.table.tableName === table.tableName)
@@ -40,14 +42,9 @@ export async function prepDdbTest(tables: Array<Table<any,any,any>>, gsis: Array
 			GlobalSecondaryIndexes: globalSecondaryIndexes.length > 0 ? globalSecondaryIndexes : undefined
 		}))
 	}))
-	let numAvailableTables = 0
-	do {
-		const tableNames = (await dynamoDb.send(new ListTablesCommand({}))).TableNames
-		const tableStatuses = await Promise.all(tableNames!.map(async tableName => {
-			return (await dynamoDb.send(new DescribeTableCommand({ TableName: tableName }))).Table!.TableStatus
-		}))
-		numAvailableTables = tableStatuses.filter(status => status === "ACTIVE").length
-	} while (numAvailableTables !== tables.length)
+	await Promise.all(tables.map(table => {
+		return waitUntilTableExists({ client: dynamoDb, maxWaitTime: 30 }, { TableName: table.tableName })
+	}))
 
 	return [new OptimusDdbClient({ dynamoDbClientConfig: DYNAMO_DB_LOCAL_CLIENT_CONFIG }), DynamoDBDocumentClient.from(dynamoDb)]
 }
