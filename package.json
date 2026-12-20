@@ -21,10 +21,12 @@
 		"dynamodb-local": "^0.0.34",
 		"ts-jest": "^29.1.1",
 		"typedoc": "^0.25.4",
-		"typedoc-plugin-markdown": "^3.17.1"
+		"typedoc-plugin-markdown": "^3.17.1",
+		"typescript": "^5.9.3",
+		"zod": "^4.6.7"
 	},
 	"peerDependencies": {
-		"zod": "^3.24.1"
+		"zod": "^4.6.7"
 	},
 	"dependencies": {
 		"@aws-sdk/client-dynamodb": "^3.465.0",

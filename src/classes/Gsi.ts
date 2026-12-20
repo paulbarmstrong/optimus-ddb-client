@@ -6,7 +6,7 @@ import { MergeUnion, NonStripZodObject } from "../Types"
  * Gsi represents a DynamoDB Global Secondary Index (GSI). It can be created once and then
  * provided to OptimusDdbClient when doing query and scan operations.
  */
-export class Gsi<I extends NonStripZodObject | z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof MergeUnion<z.infer<I>>, S extends keyof MergeUnion<z.infer<I>> = never> {
+export class Gsi<I extends NonStripZodObject | z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof MergeUnion<z.infer<I>>, S extends keyof MergeUnion<z.infer<I>> = never> {
 	/** The Table class instance representing the DynamoDB table of the GSI. */
 	table: Table<I,any,any>
 	/** The IndexName of the GSI. */

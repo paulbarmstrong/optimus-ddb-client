@@ -58,7 +58,7 @@ export class OptimusDdbClient {
 	 * @returns The drafted item.
 	 * @throws ItemValidationError if the item does not match the Table's `itemSchema`.
 	 */
-	draftItem<I extends NonStripZodObject| z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof z.infer<I>, S extends keyof z.infer<I>, 
+	draftItem<I extends NonStripZodObject| z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof z.infer<I>, S extends keyof z.infer<I>, 
 			T extends z.infer<I>>(params: {
 		/** Table where the item should go. */
 		table: Table<I,P,S>,
@@ -90,7 +90,7 @@ export class OptimusDdbClient {
 	 * @throws ItemNotFoundError if the item is not found (and `itemNotFoundErrorOverride` is not set).
 	 * @throws ItemValidationError if the item does not match the Table's `itemSchema`.
 	 */
-	async getItem<I extends NonStripZodObject| z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof z.infer<I>,
+	async getItem<I extends NonStripZodObject| z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof z.infer<I>,
 			S extends keyof z.infer<I>, E extends Error | undefined = Error>(params: {
 		/** Table to look in. */
 		table: Table<I,P,S>,
@@ -136,7 +136,7 @@ export class OptimusDdbClient {
 	 * @throws ItemNotFoundError if one or more items are not found (and `itemNotFoundErrorOverride` is not set).
 	 * @throws ItemValidationError if an item does not match the Table's `itemSchema`.
 	 */
-	async getItems<I extends NonStripZodObject| z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof z.infer<I>,
+	async getItems<I extends NonStripZodObject| z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof z.infer<I>,
 			S extends keyof z.infer<I>>(params: {
 		/** Table to look in. */
 		table: Table<I,P,S>,
@@ -206,7 +206,7 @@ export class OptimusDdbClient {
 	 * by the Table's itemSchema).
 	 * @throws ItemValidationError if an item does not match the Table's `itemSchema`.
 	 */
-	async queryItems<I extends NonStripZodObject| z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof MergeUnion<z.infer<I>>, 
+	async queryItems<I extends NonStripZodObject| z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof MergeUnion<z.infer<I>>, 
 			S extends keyof MergeUnion<z.infer<I>>, L extends number | undefined = undefined>(params: {
 		/** The table or GSI to query. */
 		index: Table<I,P,S> | Gsi<I,P,S>,
@@ -264,7 +264,7 @@ export class OptimusDdbClient {
 	 * by the Table's itemSchema).
 	 * @throws ItemValidationError if an item does not match the Table's `itemSchema`.
 	 */
-	async scanItems<I extends NonStripZodObject | z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof MergeUnion<z.infer<I>>, 
+	async scanItems<I extends NonStripZodObject | z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof MergeUnion<z.infer<I>>, 
 			S extends keyof MergeUnion<z.infer<I>>, L extends number | undefined = undefined>(params: {
 		/** The table or GSI to scan. */
 		index: Table<I,P,S> | Gsi<I,P,S>,
@@ -408,7 +408,7 @@ export class OptimusDdbClient {
 	}
 	
 	/** @hidden */
-	#recordAndStripItem<I extends NonStripZodObject| z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof z.infer<I>, 
+	#recordAndStripItem<I extends NonStripZodObject| z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof z.infer<I>, 
 			S extends keyof z.infer<I>>(item: any, table: Table<I,P,S>, create: boolean): z.infer<typeof table.itemSchema> {
 		if (!create && !Number.isInteger(item[table.versionAttributeName]))
 			throw new ItemWithoutVersionError(`Found ${table.tableName} item without version attribute "${table.versionAttributeName}": ${JSON.stringify(item)}`)
@@ -426,7 +426,7 @@ export class OptimusDdbClient {
 	}
 
 	/** @hidden */
-	async #handleQueryOrScan<I extends NonStripZodObject| z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof MergeUnion<z.infer<I>>, 
+	async #handleQueryOrScan<I extends NonStripZodObject| z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof MergeUnion<z.infer<I>>, 
 			S extends keyof MergeUnion<z.infer<I>>>(params: {
 		index: Table<I,P,S> | Gsi<I,P,S>
         commandInput: QueryCommandInput | ScanCommandInput,
@@ -440,7 +440,7 @@ export class OptimusDdbClient {
 			commandInput: params.commandInput,
 			get: params.get,
 			limit: params.limit,
-			lastEvaluatedKey: decodeResumeKey(params.resumeKey, getLastEvaluatedKeySchema(params.index), params.invalidResumeKeyErrorOverride)
+			lastEvaluatedKey: decodeResumeKey(params.resumeKey, getLastEvaluatedKeySchema(params.index), params.invalidResumeKeyErrorOverride) as Record<string, any> | undefined
 		})
 		const items: Array<z.infer<I>> = []
 		while (itemsPagesIterator.hasNext()) {

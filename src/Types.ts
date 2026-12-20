@@ -215,7 +215,7 @@ export type PerKeyItemChange = {
 	newItem: Record<string, any> | undefined
 }
 
-export type NonStripZodObject = z.ZodObject<any, "strict" | "passthrough">
+export type NonStripZodObject = z.ZodObject<any, z.core.$strict | z.core.$loose>
 
 export type OneOrArray<T> = T | Array<T>
 

@@ -16,7 +16,7 @@ export function plurality(num: number) {
 	return num === 1 ? "" : "s"
 }
 
-export function getUpdateDynamoDbExpression<I extends NonStripZodObject | z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>>
+export function getUpdateDynamoDbExpression<I extends NonStripZodObject | z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>>
 			(table: Table<any, any, any>, item: z.infer<I>, existingVersion: number) {
 	const builder: ExpressionBuilder = new ExpressionBuilder()
 	const set = table.attributeNames
@@ -167,7 +167,7 @@ function getItemSchemaPropertyValueSchema(table: Table<any,any,any>, attributeNa
 	}
 }
 
-export function getIndexTable<I extends NonStripZodObject | z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof MergeUnion<z.infer<I>>, S extends keyof MergeUnion<z.infer<I>> = never>
+export function getIndexTable<I extends NonStripZodObject | z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof MergeUnion<z.infer<I>>, S extends keyof MergeUnion<z.infer<I>> = never>
 		(index: Table<I,P,S> | Gsi<I,P,S>): Table<I,P,S> {
 	if (isGsi(index)) {
 		return (index as Gsi<I,P,S>).table

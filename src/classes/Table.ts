@@ -38,7 +38,7 @@ import { FlipTableRelationshipType, NonStripZodObject, TableRelationship, TableR
  * 
  */
 
-export class Table<I extends NonStripZodObject | z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof z.infer<I>, S extends keyof z.infer<I> = never> {
+export class Table<I extends NonStripZodObject | z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>, P extends keyof z.infer<I>, S extends keyof z.infer<I> = never> {
 	/** @hidden */
 	#relationships: Array<TableRelationship<any>>
 	/** The name of the DynamoDB table. */
@@ -78,10 +78,10 @@ export class Table<I extends NonStripZodObject | z.ZodUnion<[NonStripZodObject, 
 		this.itemSchema = params.itemSchema
 		this.partitionKey = params.partitionKey
 		this.sortKey = params.sortKey
-		if ((params.itemSchema as z.ZodObject<any>).shape !== undefined) {
-			this.attributeNames = Object.keys((params.itemSchema as z.ZodObject<any>).shape)
+		if ((params.itemSchema as unknown as z.ZodObject<any>).shape !== undefined) {
+			this.attributeNames = Object.keys((params.itemSchema as unknown as z.ZodObject<any>).shape)
 		} else {
-			const attributeNamesNotUnique = (params.itemSchema as z.ZodUnion<[z.ZodObject<any>, ...z.ZodObject<any>[]]>)
+			const attributeNamesNotUnique = (params.itemSchema as unknown as z.ZodUnion<[z.ZodObject<any>, ...z.ZodObject<any>[]]>)
 				.options.map(x => Object.keys(x.shape)).flat()
 			this.attributeNames = [...new Set(attributeNamesNotUnique)]
 		}
@@ -105,7 +105,7 @@ export class Table<I extends NonStripZodObject | z.ZodUnion<[NonStripZodObject, 
 	 */
 	addRelationship<
 		RT extends TableRelationshipType,
-		I1 extends NonStripZodObject | z.ZodUnion<[NonStripZodObject, ...NonStripZodObject[]]>,
+		I1 extends NonStripZodObject | z.ZodUnion<readonly [NonStripZodObject, ...NonStripZodObject[]]>,
 		P1 extends keyof z.infer<I1>,
 		S1 extends keyof z.infer<I1>
 	>(params: {
