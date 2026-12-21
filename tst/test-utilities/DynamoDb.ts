@@ -25,7 +25,6 @@ export async function prepDdbTest(tables: Array<Table<any,any,any>>, gsis: Array
 				]
 			}
 		})
-		while ((await dynamoDb.send(new ListTablesCommand({}))).TableNames!.length > 0) {}
 		const attributeNames = [table.partitionKey, table.sortKey, ...tableGsis.map(gsi => [gsi.partitionKey, gsi.sortKey]).flat()]
 			.filter(attributeName => attributeName !== undefined)
 		await dynamoDb.send(new CreateTableCommand({
